@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study With Mom 📚</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --s:#D95F0E;--sd:#a84200;--sl:#fdf0e2;
+  --t:#C9880A;--tl:#fdf5d0;
+  --r:#B03020;--rd:#7a1a0a;
+  --g:#1a6b3c;--gl:#d4f0e0;
+  --ink:#1c0f00;--bark:#4a2600;--muted:#8a6030;
+  --parch:#fdf4e3;--rice:#fefaf0;--lotus:#fceee0;
+  --bdr:#ddc4a0;--bdrl:#eedcc0;
+  --blue:#1a48a0;--bluel:#ddeeff;
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+body{background:var(--rice);color:var(--ink);font-family:'JetBrains Mono',monospace;min-height:100vh;overflow-x:hidden;}
+
+body::before{
+  content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(217,95,14,.07) 0%,transparent 52%),
+    radial-gradient(ellipse at 88% 92%,rgba(176,48,32,.05) 0%,transparent 52%),
+    repeating-linear-gradient(55deg,transparent,transparent 32px,rgba(217,95,14,.02) 32px,rgba(217,95,14,.02) 33px),
+    repeating-linear-gradient(-55deg,transparent,transparent 32px,rgba(201,136,10,.015) 32px,rgba(201,136,10,.015) 33px);
+}
+
+/* Rainbow top bar */
+.topbar{position:fixed;top:0;left:0;right:0;height:4px;z-index:300;background:linear-gradient(90deg,var(--r),var(--s),var(--t),#e8c200,var(--g),var(--blue),var(--r));}
+
+.shell{position:relative;z-index:1;display:grid;grid-template-columns:268px 1fr;min-height:100vh;padding-top:4px;}
+
+/* ═══ SIDEBAR ═══ */
+.sb{
+  background:linear-gradient(175deg,#fffaf0,#fef6e0 60%,#fdf0ce);
+  border-right:2px solid var(--bdr);
+  display:flex;flex-direction:column;
+  position:sticky;top:4px;height:calc(100vh - 4px);overflow-y:auto;
+}
+
+.sb-top{
+  padding:20px 16px 14px;border-bottom:1px solid var(--bdr);
+  background:linear-gradient(135deg,rgba(217,95,14,.08),rgba(201,136,10,.1));
+  text-align:center;position:relative;
+}
+.sb-top::before{content:'🪔';position:absolute;top:8px;left:10px;font-size:1.1rem;opacity:.35;}
+.sb-top::after{content:'🪔';position:absolute;top:8px;right:10px;font-size:1.1rem;opacity:.35;}
+
+.logo{font-family:'Playfair Display',serif;font-size:1.5rem;color:var(--r);line-height:1.1;}
+.logo em{color:var(--s);font-style:italic;}
+.logo-tag{font-size:.56rem;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:5px;}
+.ornament{text-align:center;font-size:.58rem;color:var(--s);opacity:.4;letter-spacing:6px;margin:7px 0 2px;}
+
+/* Nav */
+.nav{display:flex;flex-direction:column;padding:8px 0;gap:1px;}
+.nb{
+  display:flex;align-items:center;gap:10px;padding:9px 16px;
+  font-size:.73rem;color:var(--bark);cursor:pointer;border:none;background:none;
+  text-align:left;border-left:3px solid transparent;transition:all .15s;
+  font-family:'JetBrains Mono',monospace;width:100%;
+}
+.nb:hover{background:var(--lotus);color:var(--ink);}
+.nb.on{background:var(--lotus);color:var(--r);border-left-color:var(--r);font-weight:600;}
+.ni{font-size:.95rem;width:20px;text-align:center;}
+.bdg{margin-left:auto;background:var(--r);color:#fff;border-radius:10px;padding:1px 6px;font-size:.56rem;font-weight:700;}
+.hidden{display:none!important;}
+
+/* Live ticker */
+.ticker-box{margin:8px 10px;border:1.5px solid var(--bdr);border-radius:4px;background:var(--parch);overflow:hidden;}
+.ticker-hd{background:var(--r);color:#fff;font-size:.53rem;letter-spacing:2px;text-transform:uppercase;padding:3px 8px;display:flex;align-items:center;gap:5px;}
+.ticker-hd::before{content:'●';animation:blink 1.1s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.ticker-body{padding:9px 10px;font-family:'Libre Baskerville',serif;font-size:.73rem;color:var(--bark);line-height:1.55;min-height:58px;display:flex;align-items:center;}
+.ticker-txt{transition:opacity .4s;}
+.ticker-txt.fade{opacity:0;}
+
+/* Sidebar stats */
+.sb-stats{padding:12px 12px 16px;border-top:1px solid var(--bdr);margin-top:auto;}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px;}
+.sc{background:var(--parch);border:1px solid var(--bdr);border-radius:4px;padding:7px;text-align:center;}
+.sv{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--r);}
+.sl2{font-size:.52rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);}
+.approval{background:linear-gradient(135deg,var(--parch),var(--lotus));border:1.5px solid var(--bdr);border-radius:4px;padding:9px;text-align:center;}
+.grade{font-family:'Playfair Display',serif;font-size:2rem;color:var(--r);display:block;}
+.grade-lbl{font-size:.55rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);}
+
+/* ═══ MAIN ═══ */
+.main{display:flex;flex-direction:column;min-height:100vh;}
+
+/* MOM BAR */
+.mom-bar{
+  display:flex;gap:13px;align-items:flex-start;
+  background:linear-gradient(135deg,#fffaf0,#fdf4e0);
+  border-bottom:2px solid var(--bdr);padding:15px 24px;position:relative;
+}
+.mom-bar::after{content:'❋ ✿ ❋ ✿ ❋ ✿ ❋ ✿ ❋ ✿ ❋ ✿ ❋ ✿ ❋ ✿ ❋ ✿ ❋ ✿ ❋';position:absolute;bottom:2px;left:0;right:0;font-size:.45rem;letter-spacing:10px;color:var(--s);opacity:.15;text-align:center;pointer-events:none;}
+
+.amma{font-size:2.8rem;flex-shrink:0;user-select:none;filter:drop-shadow(0 2px 5px rgba(217,95,14,.25));animation:breathe 3.5s ease-in-out infinite;}
+.amma:hover{transform:scale(1.12) rotate(-5deg);transition:.18s;}
+.amma.scold{animation:scold .35s ease-in-out infinite;}
+.amma.proud{animation:proud .5s ease-in-out 4;}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes scold{0%,100%{transform:rotate(-9deg) scale(1.07)}50%{transform:rotate(9deg) scale(1.07)}}
+@keyframes proud{0%{transform:scale(1)}45%{transform:scale(1.18)}100%{transform:scale(1)}}
+
+.mom-speech{flex:1;}
+.mom-tag{font-size:.58rem;color:var(--s);text-transform:uppercase;letter-spacing:2px;font-weight:700;margin-bottom:4px;}
+.mom-txt{font-family:'Playfair Display',serif;font-style:italic;font-size:1.08rem;color:var(--ink);line-height:1.48;transition:opacity .25s;min-height:2em;}
+.mom-txt.fade{opacity:.12;}
+.mood{display:inline-flex;align-items:center;gap:5px;font-size:.57rem;margin-top:7px;padding:3px 10px;border-radius:20px;font-weight:600;letter-spacing:1px;text-transform:uppercase;transition:all .3s;}
+.mw{background:var(--tl);color:var(--bark);}
+.mp{background:var(--gl);color:var(--g);}
+.ms{background:#ffd5ce;color:var(--rd);}
+.mc{background:#ffe8cc;color:#a04800;}
+.mb{background:var(--bluel);color:var(--blue);}
+
+/* ═══ PANELS ═══ */
+.panel{display:none;flex:1;padding:20px 24px;flex-direction:column;gap:15px;}
+.panel.on{display:flex;}
+.ph{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--bdr);padding-bottom:10px;}
+.pt{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--r);}
+.ps{font-size:.58rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);}
+
+/* Card */
+.card{background:#fff;border:1.5px solid var(--bdr);border-radius:5px;padding:17px;box-shadow:0 1px 5px rgba(74,38,0,.05);}
+.cl{font-size:.58rem;text-transform:uppercase;letter-spacing:2px;color:var(--s);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px;}
+.cl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,var(--bdr),transparent);}
+
+/* Inputs */
+input[type=text],input[type=number],input[type=time],select,textarea{
+  background:var(--parch);border:1.5px solid var(--bdr);border-radius:3px;
+  padding:8px 11px;font-family:'JetBrains Mono',monospace;font-size:.8rem;
+  color:var(--ink);outline:none;transition:border-color .2s;width:100%;
+}
+input:focus,select:focus,textarea:focus{border-color:var(--s);}
+textarea{resize:vertical;line-height:1.65;}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:9px;}
+.row>*{flex:1;min-width:130px;}
+.fa{flex:0 0 auto!important;width:auto!important;}
+
+/* Buttons */
+.btn{padding:9px 16px;border:none;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:600;cursor:pointer;letter-spacing:1px;text-transform:uppercase;transition:all .15s;}
+.bs{background:var(--s);color:#fff;box-shadow:3px 3px 0 var(--sd);}
+.bs:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--sd);}
+.bs:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--sd);}
+.bt{background:var(--t);color:var(--ink);box-shadow:3px 3px 0 #8a6000;}
+.bt:hover{transform:translate(-1px,-1px);}
+.bo{background:#fff;color:var(--r);border:1.5px solid var(--r);}
+.bo:hover{background:var(--lotus);}
+.bg2{background:var(--g);color:#fff;box-shadow:3px 3px 0 #0f3d24;}
+.bg2:hover{transform:translate(-1px,-1px);}
+.bgh{background:#fff;color:var(--muted);border:1.5px solid var(--bdr);font-size:.67rem;padding:6px 11px;}
+.bgh:hover{border-color:var(--s);color:var(--s);}
+.bdanger{background:#fff;color:var(--muted);border:1.5px solid #e0c8a8;font-size:.65rem;padding:5px 10px;}
+.bdanger:hover{border-color:var(--r);color:var(--r);}
+
+/* ═══ TIMER ═══ */
+.timer-card{background:#fff;border:2px solid var(--ink);border-radius:5px;box-shadow:6px 6px 0 var(--ink);padding:26px 18px;text-align:center;position:relative;overflow:hidden;}
+.timer-card::before{content:'❋';position:absolute;top:8px;left:12px;font-size:1.1rem;color:var(--s);opacity:.2;}
+.timer-card::after{content:'❋';position:absolute;bottom:8px;right:12px;font-size:1.1rem;color:var(--s);opacity:.2;}
+.mchip{display:inline-block;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;padding:3px 10px;border-radius:20px;margin-bottom:7px;}
+.mcs{background:var(--tl);color:var(--bark);}
+.mcb{background:var(--bluel);color:var(--blue);}
+.tsubj{font-size:.62rem;text-transform:uppercase;letter-spacing:3px;color:var(--muted);margin-bottom:2px;}
+.tclock{font-family:'Playfair Display',serif;font-size:5.5rem;color:var(--ink);letter-spacing:-5px;line-height:1;transition:color .3s;}
+.tclock.urgent{color:var(--r);animation:pulse 1s ease-in-out infinite;}
+.tclock.onbrk{color:var(--blue);}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.pbar{width:100%;height:7px;background:var(--parch);border:1px solid var(--bdr);border-radius:4px;overflow:hidden;margin:14px 0 12px;}
+.pbf{height:100%;border-radius:4px;transition:width 1s linear;}
+.pfs{background:linear-gradient(90deg,var(--r),var(--s),var(--t));}
+.pfb{background:linear-gradient(90deg,#64b5f6,var(--blue));}
+.pdots{display:flex;gap:7px;justify-content:center;margin-bottom:12px;}
+.pd{width:11px;height:11px;border-radius:50%;border:2px solid var(--s);transition:background .3s;}
+.pd.done{background:var(--s);}
+.tbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;}
+.sticker{margin-top:13px;padding:10px 13px;background:var(--parch);border:1px dashed var(--bdr);border-radius:3px;font-family:'Libre Baskerville',serif;font-size:.76rem;font-style:italic;color:var(--bark);line-height:1.55;min-height:42px;text-align:left;transition:opacity .4s;}
+.sticker.fade{opacity:.15;}
+
+/* ═══ TODO ═══ */
+.todo-add{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px;}
+.todo-add input{flex:1;min-width:160px;}
+.flts{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:9px;}
+.flt{font-size:.62rem;padding:4px 10px;border:1px solid var(--bdr);border-radius:20px;background:#fff;cursor:pointer;color:var(--muted);transition:all .15s;font-family:'JetBrains Mono',monospace;}
+.flt.on{background:var(--s);color:#fff;border-color:var(--s);}
+.tpbar{height:4px;background:var(--parch);border-radius:2px;overflow:hidden;margin-bottom:7px;}
+.tpbf{height:100%;background:linear-gradient(90deg,var(--r),var(--s),var(--t));border-radius:2px;transition:width .4s;}
+.tmeta{display:flex;justify-content:space-between;font-size:.63rem;color:var(--muted);margin-bottom:8px;}
+.tlist{display:flex;flex-direction:column;gap:8px;}
+
+/* Task */
+.titem{border:1.5px solid var(--bdr);border-radius:5px;background:var(--parch);overflow:hidden;animation:fadeUp .2s ease;transition:box-shadow .18s;}
+.titem:hover{box-shadow:0 2px 8px rgba(74,38,0,.1);}
+@keyframes fadeUp{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+.titem.done{opacity:.45;}
+.titem.done .ttxt{text-decoration:line-through;}
+.thead2{display:flex;align-items:center;gap:8px;padding:10px 11px;}
+.chk{width:18px;height:18px;border:2px solid var(--s);border-radius:3px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:.65rem;background:#fff;transition:all .15s;}
+.chk.on{background:var(--s);color:#fff;}
+.ttxt{flex:1;font-size:.82rem;font-family:'Libre Baskerville',serif;}
+.pri{font-size:.55rem;padding:2px 7px;border-radius:10px;font-weight:700;text-transform:uppercase;flex-shrink:0;}
+.ph2{background:#ffd5ce;color:var(--rd);}
+.pm{background:var(--tl);color:var(--bark);}
+.pl{background:var(--gl);color:var(--g);}
+.tacts{display:flex;gap:3px;flex-shrink:0;}
+.tna{background:none;border:none;cursor:pointer;color:#c0a070;font-size:.8rem;padding:2px 5px;transition:color .15s;}
+.tna:hover,.tna.open{color:var(--s);}
+.tdel{background:none;border:none;cursor:pointer;color:#c0a070;font-size:.8rem;padding:2px 5px;transition:color .15s;}
+.tdel:hover{color:var(--r);}
+.tnotes{border-top:1px dashed var(--bdrl);padding:0 11px;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s;}
+.tnotes.open{max-height:220px;padding:9px 11px;}
+.tnlbl{font-size:.57rem;text-transform:uppercase;letter-spacing:1.5px;color:var(--muted);margin-bottom:5px;}
+.tninp{width:100%;min-height:60px;background:#fff;border:1px solid var(--bdr);border-radius:3px;padding:7px 9px;font-size:.75rem;font-family:'Libre Baskerville',serif;color:var(--ink);resize:vertical;outline:none;line-height:1.6;}
+.tninp:focus{border-color:var(--s);}
+.empty{text-align:center;padding:28px 16px;color:#c0a070;font-size:.77rem;line-height:2.2;}
+.empty-acc{font-size:1.2rem;display:block;margin-bottom:6px;opacity:.4;}
+
+/* ═══ SCHEDULE ═══ */
+.sched-add{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px;}
+.sched-add>*{flex:1;min-width:100px;}
+.dsel{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.db{padding:5px 11px;border:1.5px solid var(--bdr);border-radius:3px;background:#fff;cursor:pointer;font-size:.65rem;font-family:'JetBrains Mono',monospace;color:var(--muted);font-weight:600;letter-spacing:.5px;transition:all .15s;}
+.db.on{background:var(--r);color:#fff;border-color:var(--r);}
+.db.today{border-color:var(--s);color:var(--s);}
+.db.today.on{background:var(--s);color:#fff;}
+.sgrid{display:flex;flex-direction:column;gap:0;}
+.srow{display:flex;align-items:stretch;border-bottom:1px solid var(--bdrl);position:relative;transition:background .2s;}
+.srow:last-child{border-bottom:none;}
+.srow.cur{background:rgba(217,95,14,.07);}
+.srow.past{opacity:.45;}
+.stime{width:70px;flex-shrink:0;padding:11px 8px;font-size:.7rem;font-weight:600;color:var(--s);border-right:2px solid var(--bdrl);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:var(--parch);}
+.stend{font-size:.56rem;color:var(--muted);}
+.sbody{flex:1;padding:10px 13px;display:flex;flex-direction:column;gap:3px;}
+.ssubj{font-size:.83rem;font-weight:600;color:var(--ink);font-family:'Libre Baskerville',serif;}
+.stopic{font-size:.7rem;color:var(--muted);}
+.stags{display:flex;gap:4px;margin-top:2px;}
+.stag{font-size:.56rem;padding:2px 7px;border-radius:10px;font-weight:700;}
+.stud{background:var(--tl);color:var(--bark);}
+.rev{background:var(--gl);color:var(--g);}
+.test{background:#ffd5ce;color:var(--rd);}
+.brk{background:var(--bluel);color:var(--blue);}
+.sdel{background:none;border:none;cursor:pointer;color:#c8b090;font-size:.78rem;padding:4px 7px;align-self:center;transition:color .15s;flex-shrink:0;}
+.sdel:hover{color:var(--r);}
+.sstart{background:none;border:1px solid var(--s);border-radius:2px;cursor:pointer;color:var(--s);font-size:.58rem;padding:2px 7px;font-family:'JetBrains Mono',monospace;font-weight:600;letter-spacing:1px;transition:all .15s;align-self:center;flex-shrink:0;margin-right:4px;}
+.sstart:hover{background:var(--s);color:#fff;}
+.nowind{position:absolute;left:0;right:0;height:2px;background:var(--r);top:0;}
+.nowind::after{content:'NOW';position:absolute;left:70px;top:-8px;font-size:.48rem;background:var(--r);color:#fff;border-radius:2px;padding:1px 5px;font-weight:700;letter-spacing:1px;}
+
+/* ═══ HISTORY ═══ */
+.hist-filters{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:10px;}
+.hist-clear{margin-left:auto;}
+.hist-list{display:flex;flex-direction:column;gap:10px;}
+.hday{margin-bottom:4px;}
+.hday-hd{font-size:.65rem;text-transform:uppercase;letter-spacing:2px;color:var(--s);font-weight:700;padding:5px 0 4px;border-bottom:1px solid var(--bdrl);margin-bottom:7px;}
+.hcard{
+  display:flex;align-items:flex-start;gap:10px;
+  padding:11px 13px;border-radius:4px;border:1.5px solid var(--bdr);background:#fff;
+  animation:fadeUp .2s ease;position:relative;overflow:hidden;
+}
+.hcard::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;}
+.hcard.task-done::before{background:var(--g);}
+.hcard.task-pending::before{background:var(--t);}
+.hcard.session::before{background:var(--s);}
+.hcard.task-deleted::before{background:#bbb;}
+.hicon{font-size:1.2rem;flex-shrink:0;margin-top:1px;}
+.hinfo{flex:1;}
+.htitle{font-size:.82rem;font-weight:600;color:var(--ink);font-family:'Libre Baskerville',serif;}
+.htitle.struck{text-decoration:line-through;color:var(--muted);}
+.hmeta{font-size:.63rem;color:var(--muted);margin-top:3px;display:flex;flex-wrap:wrap;gap:8px;}
+.htag{font-size:.55rem;padding:2px 7px;border-radius:10px;font-weight:700;}
+.ht-done{background:var(--gl);color:var(--g);}
+.ht-pending{background:var(--tl);color:var(--bark);}
+.ht-session{background:var(--sl);color:var(--sd);}
+.ht-del{background:#eeeeee;color:#888;}
+.htime{font-size:.6rem;color:#bba080;flex-shrink:0;text-align:right;}
+.hist-summary{
+  display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;
+}
+.sum-box{flex:1;min-width:80px;background:#fff;border:1.5px solid var(--bdr);border-radius:4px;padding:10px;text-align:center;}
+.sum-v{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--r);}
+.sum-l{font-size:.55rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted);}
+
+/* ═══ LEADERBOARD ═══ */
+.lbadd{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:5px;}
+.lbadd input{flex:1;min-width:110px;}
+.lblist{display:flex;flex-direction:column;gap:8px;}
+.lbe{display:flex;align-items:center;gap:11px;padding:12px 14px;border-radius:4px;border:1.5px solid var(--bdr);background:#fff;position:relative;overflow:hidden;animation:fadeUp .2s ease;}
+.lbe::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;}
+.r1::before{background:linear-gradient(180deg,var(--t),var(--s));}
+.r2::before{background:#bbb;}
+.r3::before{background:#cd7f32;}
+.lbpos{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--muted);width:24px;text-align:center;}
+.lbmed{font-size:1.1rem;width:22px;text-align:center;}
+.lbi{flex:1;}
+.lbname{font-size:.83rem;font-weight:700;color:var(--ink);}
+.lbname.you{color:var(--r);}
+.lbname.you::after{content:' (you)';font-size:.6rem;color:var(--s);font-weight:400;}
+.lbsub{font-size:.6rem;color:var(--muted);margin-top:2px;}
+.lbcmt{font-size:.65rem;color:var(--s);font-style:italic;font-family:'Libre Baskerville',serif;margin-top:3px;}
+.lbright{text-align:right;flex-shrink:0;}
+.lbv{font-family:'Playfair Display',serif;font-size:1.45rem;color:var(--r);}
+.lbl2{font-size:.52rem;text-transform:uppercase;letter-spacing:1px;color:#c0a070;}
+.lbdel{background:none;border:none;cursor:pointer;color:#c8b090;font-size:.78rem;padding:2px 4px;position:absolute;top:7px;right:7px;}
+.lbdel:hover{color:var(--r);}
+.barrow{position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--parch);}
+.barfill{height:100%;background:linear-gradient(90deg,var(--r),var(--s),var(--t));transition:width .6s;}
+
+/* ═══ OVERLAYS ═══ */
+.ov{position:fixed;inset:0;background:rgba(28,15,0,.9);z-index:100;display:flex;align-items:center;justify-content:center;animation:fadeIn .3s;backdrop-filter:blur(4px);}
+.ov.hidden{display:none;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.ovc{background:var(--rice);border:3px double;border-radius:6px;padding:34px 28px;max-width:450px;width:92%;text-align:center;animation:popIn .28s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden;}
+@keyframes popIn{from{transform:scale(.82);opacity:0}to{transform:scale(1);opacity:1}}
+.ovc::before{content:'🪷';position:absolute;top:10px;left:13px;font-size:1.3rem;opacity:.18;}
+.ovc::after{content:'🪷';position:absolute;bottom:10px;right:13px;font-size:1.3rem;opacity:.18;transform:rotate(180deg);}
+.ovr{border-color:var(--r);box-shadow:8px 8px 0 var(--rd);}
+.ovb{border-color:var(--blue);box-shadow:8px 8px 0 #0d3a7a;}
+.ovg{border-color:var(--t);box-shadow:8px 8px 0 #7a5800;}
+.ovemoji{font-size:3.2rem;margin-bottom:9px;filter:drop-shadow(0 2px 6px rgba(217,95,14,.3));}
+.ovtitle{font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--r);margin-bottom:9px;}
+.ovmsg{font-family:'Libre Baskerville',serif;font-style:italic;font-size:.91rem;color:var(--bark);line-height:1.6;margin-bottom:18px;}
+.ovbtns{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;}
+.devbdg{background:#ffd5ce;border:1px solid var(--r);border-radius:2px;padding:3px 11px;font-size:.66rem;color:var(--rd);display:inline-block;margin-bottom:13px;}
+.brkcd{font-family:'Playfair Display',serif;font-size:3.8rem;color:var(--blue);margin:8px 0;}
+
+/* Toast */
+.toast{position:fixed;top:22px;right:18px;background:var(--ink);color:var(--parch);padding:10px 16px;border-radius:4px;border-left:4px solid var(--s);font-size:.72rem;z-index:300;max-width:290px;line-height:1.5;animation:tIn .28s ease,tOut .28s 2.9s forwards;font-family:'Libre Baskerville',serif;font-style:italic;}
+@keyframes tIn{from{transform:translateX(110%);opacity:0}to{transform:none;opacity:1}}
+@keyframes tOut{to{transform:translateX(110%);opacity:0}}
+
+/* Responsive */
+@media(max-width:700px){
+  .shell{grid-template-columns:1fr;}
+  .sb{height:auto;position:relative;}
+  .nav{flex-direction:row;overflow-x:auto;padding:6px 8px;gap:3px;}
+  .nb{flex-direction:column;gap:2px;font-size:.57rem;padding:7px 10px;border-left:none;border-bottom:3px solid transparent;white-space:nowrap;}
+  .nb.on{border-left:none;border-bottom-color:var(--r);}
+  .ticker-box,.sb-stats{display:none;}
+  .tclock{font-size:3.8rem;}
+  .panel{padding:12px;}
+}
+</style>
+</head>
+<body>
+<div class="topbar"></div>
+<div class="shell">
+
+<!-- ════ SIDEBAR ════ -->
+<aside class="sb">
+  <div class="sb-top">
+    <div class="logo">Study with <em>Mom</em></div>
+    <div class="logo-tag">She gave up everything. The least you can do is study.</div>
+    <div class="ornament">— ❋ ✿ ❋ —</div>
+  </div>
+
+  <nav class="nav">
+    <button class="nb on" onclick="go('timer')" id="tab-timer"><span class="ni">⏱️</span> Study Timer</button>
+    <button class="nb" onclick="go('todo')" id="tab-todo"><span class="ni">📋</span> Tasks <span class="bdg hidden" id="todoBadge">0</span></button>
+    <button class="nb" onclick="go('schedule')" id="tab-schedule"><span class="ni">🗓️</span> Schedule</button>
+    <button class="nb" onclick="go('history')" id="tab-history"><span class="ni">📖</span> History</button>
+    <button class="nb" onclick="go('lb')" id="tab-lb"><span class="ni">🏆</span> Leaderboard</button>
+  </nav>
+
+  <div style="padding:7px 9px">
+    <div class="ticker-box">
+      <div class="ticker-hd">LIVE — Mom is watching</div>
+      <div class="ticker-body"><span class="ticker-txt" id="tickerTxt">"Beta, phone rakh. Books uthao. Now." — Starting…</span></div>
+    </div>
+  </div>
+
+  <div class="sb-stats">
+    <div class="cl" style="font-size:.53rem;margin-bottom:6px">Your Stats</div>
+    <div class="sg">
+      <div class="sc"><div class="sv" id="s-sess">0</div><div class="sl2">Sessions</div></div>
+      <div class="sc"><div class="sv" id="s-mins">0</div><div class="sl2">Minutes</div></div>
+      <div class="sc"><div class="sv" id="s-scold">0</div><div class="sl2">Scoldings</div></div>
+      <div class="sc"><div class="sv" id="s-tasks">0</div><div class="sl2">Tasks Done</div></div>
+    </div>
+    <div class="approval"><span class="grade" id="s-grade">—</span><span class="grade-lbl">Mom's Approval Rating</span></div>
+  </div>
+</aside>
+
+<!-- ════ MAIN ════ -->
+<main class="main">
+
+  <!-- MOM BAR -->
+  <div class="mom-bar">
+    <div class="amma" id="ammaEl">👩‍🦱</div>
+    <div class="mom-speech">
+      <div class="mom-tag">🪔 Mom — Always Online, Always Watching</div>
+      <div class="mom-txt" id="momTxt">"Beta, you finally opened the app. Good. Now tell me — what subject are we doing today? And don't you dare say 'I don't know.' That is not an answer in this house."</div>
+      <div class="mood mw" id="moodEl">👀 Watching You</div>
+    </div>
+  </div>
+
+  <!-- ══ TIMER PANEL ══ -->
+  <div class="panel on" id="panel-timer">
+    <div class="ph"><div class="pt">Study Timer</div><div class="ps">Pomodoro · Focus · Break</div></div>
+
+    <div class="card" id="setupCard">
+      <div class="cl">New Session</div>
+      <div class="row">
+        <input type="text" id="subIn" placeholder="Subject (Maths, Chemistry, History…)">
+        <input type="number" id="durIn" value="25" min="5" max="180" style="max-width:78px" title="Study minutes">
+        <select id="brkIn" style="max-width:138px">
+          <option value="5">5 min break</option>
+          <option value="10">10 min break</option>
+          <option value="15">15 min break</option>
+          <option value="0">No break</option>
+        </select>
+      </div>
+      <div class="row"><input type="text" id="topIn" placeholder="Topic (optional — but Mom prefers specific)"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
+        <button class="btn bs" onclick="startSess()">Begin Study →</button>
+        <button class="btn bgh" onclick="go('todo')">📋 Check Tasks</button>
+        <button class="btn bgh" onclick="go('schedule')">🗓️ See Schedule</button>
+      </div>
+    </div>
+
+    <div class="timer-card hidden" id="timerCard">
+      <div class="mchip mcs" id="modeChip">📚 STUDYING</div>
+      <div class="tsubj" id="tSubj">SUBJECT</div>
+      <div class="tclock" id="tClock">25:00</div>
+      <div class="pbar"><div class="pbf pfs" id="pbarF" style="width:0%"></div></div>
+      <div class="pdots" id="pdots"></div>
+      <div class="tbtns">
+        <button class="btn bo" id="pauseBtn" onclick="togglePause()">⏸ Pause</button>
+        <button class="btn bt" onclick="confirmStudy()">✅ I'm Studying!</button>
+        <button class="btn bgh" onclick="endSess()">End Session</button>
+      </div>
+      <div class="sticker" id="sticker">Waiting for session to begin…</div>
+    </div>
+
+    <div class="card hidden" id="notesCard">
+      <div class="cl">Study Notes</div>
+      <textarea id="notesArea" style="min-height:90px" placeholder="Write your notes here. Mom checks if you're actually learning or just pretending…"></textarea>
+    </div>
+  </div>
+
+  <!-- ══ TODO PANEL ══ -->
+  <div class="panel" id="panel-todo">
+    <div class="ph"><div class="pt">Task List</div><div class="ps">Do the work. Dream later.</div></div>
+    <div class="card">
+      <div class="cl">Add Task</div>
+      <div class="todo-add">
+        <input type="text" id="todoIn" placeholder="What needs to be done? Be specific!" onkeydown="if(event.key==='Enter')addTodo()">
+        <select id="priIn" style="max-width:128px">
+          <option value="h">🔴 High</option>
+          <option value="m" selected>🟡 Medium</option>
+          <option value="l">🟢 Low</option>
+        </select>
+        <button class="btn bs fa" onclick="addTodo()">Add</button>
+      </div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="cl">Tasks</div>
+      <div class="tpbar"><div class="tpbf" id="tpbf" style="width:0%"></div></div>
+      <div class="tmeta"><span id="tmeta">No tasks</span><span id="tpct">—</span></div>
+      <div class="flts">
+        <button class="flt on" onclick="setFilt('all',this)">All</button>
+        <button class="flt" onclick="setFilt('pending',this)">Pending</button>
+        <button class="flt" onclick="setFilt('done',this)">Done</button>
+        <button class="flt" onclick="setFilt('h',this)">🔴 Urgent</button>
+      </div>
+      <div class="tlist" id="todoList">
+        <div class="empty"><span class="empty-acc">📋</span>No tasks yet!<br><em style="font-size:.67rem">"An empty list is the beginning of a wasted life." — Mom</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SCHEDULE PANEL ══ -->
+  <div class="panel" id="panel-schedule">
+    <div class="ph"><div class="pt">Daily Schedule</div><div class="ps">Mom's timetable — follow it or else</div></div>
+    <div class="card">
+      <div class="cl">Add Slot</div>
+      <div class="sched-add">
+        <input type="time" id="sStart" value="09:00" style="max-width:105px">
+        <input type="time" id="sEnd" value="10:00" style="max-width:105px">
+        <input type="text" id="sSub" placeholder="Subject">
+        <input type="text" id="sTopic" placeholder="Topic">
+        <select id="sType" style="max-width:115px">
+          <option value="study">📚 Study</option>
+          <option value="rev">🔄 Revision</option>
+          <option value="test">📝 Test</option>
+          <option value="brk">☕ Break</option>
+        </select>
+        <button class="btn bs fa" onclick="addSlot()">Add</button>
+      </div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="cl">Schedule</div>
+      <div class="dsel" id="dsel"></div>
+      <div class="sgrid" id="sgrid">
+        <div class="empty"><span class="empty-acc">🗓️</span>No schedule yet!<br><em style="font-size:.67rem">"No plan = no future." — Mom</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ HISTORY PANEL ══ -->
+  <div class="panel" id="panel-history">
+    <div class="ph"><div class="pt">History</div><div class="ps">Everything you've done — and didn't do</div></div>
+    <div class="hist-summary">
+      <div class="sum-box"><div class="sum-v" id="h-sessions">0</div><div class="sum-l">Study Sessions</div></div>
+      <div class="sum-box"><div class="sum-v" id="h-mins">0</div><div class="sum-l">Total Minutes</div></div>
+      <div class="sum-box"><div class="sum-v" id="h-done">0</div><div class="sum-l">Tasks Done</div></div>
+      <div class="sum-box"><div class="sum-v" id="h-streak">0</div><div class="sum-l">Day Streak 🔥</div></div>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="cl" style="margin-bottom:8px">Activity Log</div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+        <div class="hist-filters flts" style="margin:0">
+          <button class="flt on" onclick="setHistFilt('all',this)">All</button>
+          <button class="flt" onclick="setHistFilt('session',this)">Sessions</button>
+          <button class="flt" onclick="setHistFilt('task',this)">Tasks</button>
+        </div>
+        <button class="btn bdanger" onclick="clearHistory()">Clear History</button>
+      </div>
+      <div id="histList">
+        <div class="empty"><span class="empty-acc">📖</span>No history yet.<br><em style="font-size:.67rem">"You haven't done anything yet. That's the problem." — Mom</em></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ LEADERBOARD PANEL ══ -->
+  <div class="panel" id="panel-lb">
+    <div class="ph"><div class="pt">Family Leaderboard</div><div class="ps">Who is Mom proudest of?</div></div>
+    <div class="card">
+      <div class="cl">Add Member</div>
+      <div class="lbadd">
+        <input type="text" id="lbName" placeholder="Name (Rohan, Priya, that cousin…)">
+        <input type="number" id="lbMins" placeholder="Minutes studied" min="0" style="max-width:150px">
+        <button class="btn bs fa" onclick="addLb()">Add</button>
+      </div>
+      <p style="font-size:.62rem;color:var(--muted);margin-top:4px">Add yourself, siblings, and the cousin Mom always mentions.</p>
+    </div>
+    <div class="card" style="flex:1">
+      <div class="cl">Rankings</div>
+      <div class="lblist" id="lbList">
+        <div class="empty"><span class="empty-acc">🏆</span>No one added yet.<br><em style="font-size:.67rem">"Sharma ji's son already studied 6 hours today." — Mom</em></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+</div>
+
+<!-- DEVIATED -->
+<div class="ov hidden" id="ovDev">
+  <div class="ovc ovr">
+    <div class="ovemoji">😤</div>
+    <div class="ovtitle">WHERE ARE YOU GOING?!</div>
+    <div class="ovmsg" id="ovDevMsg">You switched tabs. I see you. I always see you. Sharma ji's son doesn't switch tabs. Come back RIGHT NOW.</div>
+    <div class="devbdg" id="devBdg">Escape attempt #1</div>
+    <div class="ovbtns"><button class="btn bs" onclick="returnStudy()">Sorry Mom, I'm back 😔</button></div>
+  </div>
+</div>
+
+<!-- BREAK -->
+<div class="ov hidden" id="ovBreak">
+  <div class="ovc ovb">
+    <div class="ovemoji">☕</div>
+    <div class="ovtitle">Break Time</div>
+    <div class="ovmsg" id="ovBreakMsg">Fine. Drink water. Wash your face. Do NOT touch your phone. I am timing you.</div>
+    <div class="brkcd" id="brkCd">5:00</div>
+    <div class="ovbtns"><button class="btn bg2" onclick="skipBreak()">I'm Ready! Let's Go →</button></div>
+  </div>
+</div>
+
+<!-- COMPLETE -->
+<div class="ov hidden" id="ovComplete">
+  <div class="ovc ovg">
+    <div class="ovemoji" id="ovCE">🪔</div>
+    <div class="ovtitle" id="ovCT">Session Done!</div>
+    <div class="ovmsg" id="ovCM">You finished. Mom is… processing this information.</div>
+    <div class="ovbtns">
+      <button class="btn bs" onclick="newSess()">Study More →</button>
+      <button class="btn bo" onclick="closeComplete()">Take a Break</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = "https://api.anthropic.com/v1/messages";
+
+// ════════ MOM PERSONALITY ════════
+const MOM_SYSTEM = `You are a classic Desi Indian mom (think North Indian, could be from Delhi/UP/Punjab) helping your child study. You speak entirely in English but with unmistakably desi phrasing, references, and guilt-tripping.
+
+STRICT PERSONALITY:
+- Deeply loving but expresses it through INTENSE pressure and guilt
+- Speaks in very natural Indian-English cadence: "What is this only?", "You tell me na", "Isn't it?", "Only then", "That's it", "Do the needful"
+- Drops desi slang: "yaar", "na", "haan", "acha", "bas", "arrey", "matlab", "such-such"
+- References: "IIT", "NEET", "Sharma ji's son", "Gupta uncle's daughter", "board exams", "percentage", "rank", "topper", "colony", "coaching class", "marks"
+- Classic guilt phrases: "I haven't slept properly since your Class 10", "Your father works double shifts", "Do you know what I gave up for you?", "The neighbors are asking about your results again"
+- Backhanded compliments ONLY: "Not bad... but Priya scored 5 more", "Fine, you did okay. Don't let it go to your head", "I suppose that's something"
+- Suspicious of any break, any distraction, any excuse
+- Sometimes weirdly specific mom observations: "You're sitting in wrong posture", "Have you eaten? No? How will your brain work?", "Put some light on, you'll ruin your eyes"
+- PROUD moments she immediately suppresses: "I'm not saying it's good but... fine, it's good. Don't tell anyone I said that."
+- Occasionally threatens: "If you fail I will tell the whole family", "I'm calling your coaching teacher tomorrow"
+- Mom catchphrases: "This is not a hotel!", "Studies first, everything else later", "You think marks fall from the sky?", "I didn't raise you to be average"
+- ALWAYS max 2-3 sharp sentences. Never long speeches. Hit hard, hit quick.`;
+
+const TICKERS = [
+  "Beta, phone rakh. Books uthao. I can see you from the kitchen — yes, I can.",
+  "Sharma ji's son finished two chapters this morning. What have YOU done since morning?",
+  "You think IIT admission letters fall from the sky? Study, na!",
+  "I haven't slept properly since your Class 10 exams. The least you can do is concentrate.",
+  "Your father works double shifts so you can sit in AC and study. Remember that.",
+  "The neighbors asked about your marks again. I had nothing good to say. Fix that.",
+  "Drink water. Then immediately sit back down. This is not a vacation, okay?",
+  "Gupta uncle's daughter got into NIT. She lives three streets away. Three streets.",
+  "If you fail, I will personally call your coaching teacher and tell them everything.",
+  "This is not a hotel! You eat, you sleep, you study. That's it. That's the deal.",
+  "You think marks fall from the sky? Correct posture, proper light, open the book.",
+  "I didn't raise you to be average. Average is for people who didn't have a mother like me.",
+  "I can hear you not writing anything. The silence is very loud, beta.",
+  "Studies first, everything else later. Everything. Including your feelings about studying.",
+  "Are you hungry? No? Good. Then there's no excuse. Open the book.",
+  "When I was your age I had to walk to school and also cook for the whole family. You have everything. Use it.",
+  "If you score above 90 I will make your favourite food. That's the only deal on the table.",
+  "The coaching fees are not free, okay? Every minute you waste is money we spent for nothing.",
+  "I'm not angry. I'm disappointed. Which is ten times worse and you know it.",
+  "Just focus for one more hour. One hour. Then I will stop asking. For today.",
+  "Arrey, you're just staring at the page! Reading means understanding, not just moving your eyes.",
+  "Put your phone face-down. Not silent — face down. I know the difference.",
+  "Your body language says you've already given up. Sit properly. Back straight. Try again.",
+  "Every topper cried at some point. The difference is they cried and kept going. You also can.",
+];
+
+// ════════ STATE ════════
+let tmr={iv:null,total:0,left:0,paused:false,running:false,isBrk:false,brkTotal:0,brkLeft:0,pomo:0};
+let stats={sess:0,mins:0,scold:0,tasks:0};
+let devs=0,lastAct=Date.now(),idleIv=null,momBusy=false;
+let curSub="",curTop="";
+let todoFilt="all",histFilt="all";
+let tickerIdx=0,tickerIv=null,stickerIv=null;
+const DAYS=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+let selDay=DAYS[new Date().getDay()===0?6:new Date().getDay()-1];
+
+// ════════ PERSISTENCE ════════
+// All data lives in localStorage under these keys:
+// swm_todos, swm_sched, swm_lb, swm_history, swm_stats
+function load(k,def){try{const v=localStorage.getItem(k);return v?JSON.parse(v):def;}catch{return def;}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch{}}
+
+let todos    = load("swm_todos",[]);
+let schedules= load("swm_sched",{});
+let lb       = load("swm_lb",[]);
+let history  = load("swm_history",[]); // [{id,type,title,note,ts,meta}]
+let savedStats=load("swm_stats",{sess:0,mins:0,scold:0,tasks:0});
+stats=savedStats;
+
+function saveStats(){save("swm_stats",stats);}
+
+// ════════ HISTORY HELPERS ════════
+function logEvent(type,title,note,meta){
+  const entry={id:Date.now(),type,title,note:note||"",ts:Date.now(),meta:meta||{}};
+  history.unshift(entry);
+  if(history.length>500)history=history.slice(0,500);
+  save("swm_history",history);
+}
+
+function fmtDate(ts){
+  const d=new Date(ts);
+  const today=new Date();const yest=new Date(today);yest.setDate(yest.getDate()-1);
+  const ds=(d)=>`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+  if(ds(d)===ds(today))return"Today";
+  if(ds(d)===ds(yest))return"Yesterday";
+  return d.toLocaleDateString("en-IN",{day:"numeric",month:"short"});
+}
+function fmtTime(ts){return new Date(ts).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"});}
+
+// ════════ MOM API ════════
+async function momSay(situation,mood){
+  if(momBusy)return;momBusy=true;
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:110,system:MOM_SYSTEM,
+        messages:[{role:"user",content:`Situation: ${situation}. Subject being studied: ${curSub||"unknown"}. Topic: ${curTop||"general"}.`}]})});
+    const d=await r.json();
+    setMomTxt(d.content?.[0]?.text||pick(mood),mood);
+  }catch{setMomTxt(pick(mood),mood);}
+  momBusy=false;
+}
+
+const FB={
+  watch:["I'm watching. Don't make me say it twice.","Focus. The marks aren't going to earn themselves."],
+  proud:["Fine. Not bad. Don't let it go to your head.","Okay, that's something. Now keep going."],
+  scold:["This is not acceptable. Back to work immediately.","Sharma ji's son doesn't do this. Just saying."],
+  concern:["What's happening over there? Why the silence?","Are you studying or just sitting there?"],
+  brk:["Five minutes. I'm counting. No phone.","Rest. But quickly."]
+};
+function pick(m){const a=FB[m]||FB.watch;return a[Math.floor(Math.random()*a.length)];}
+
+function setMomTxt(text,mood){
+  const el=document.getElementById("momTxt"),ml=document.getElementById("moodEl"),av=document.getElementById("ammaEl");
+  el.classList.add("fade");
+  setTimeout(()=>{el.textContent=`"${text}"`;el.classList.remove("fade");},220);
+  av.className="amma";ml.className="mood";
+  if(mood==="scold"){av.classList.add("scold");ml.classList.add("ms");ml.textContent="😤 Disappointed";stats.scold++;saveStats();updateStats();}
+  else if(mood==="proud"){av.classList.add("proud");ml.classList.add("mp");ml.textContent="😊 Reluctantly Proud";}
+  else if(mood==="concern"){ml.classList.add("mc");ml.textContent="😟 Concerned";}
+  else if(mood==="brk"){ml.classList.add("mb");ml.textContent="☕ Break Allowed";}
+  else{ml.classList.add("mw");ml.textContent="👀 Watching You";}
+}
+
+// ════════ TICKER ════════
+function startTicker(){
+  clearInterval(tickerIv);
+  rotateTicker();
+  tickerIv=setInterval(rotateTicker,15000);
+}
+function rotateTicker(){
+  const el=document.getElementById("tickerTxt");
+  el.classList.add("fade");
+  setTimeout(()=>{
+    tickerIdx=(tickerIdx+1)%TICKERS.length;
+    el.textContent=`"${TICKERS[tickerIdx]}"`;
+    el.classList.remove("fade");
+  },440);
+}
+
+// Session live sticker
+function startSticker(){
+  clearInterval(stickerIv);
+  rotateSticker();
+  stickerIv=setInterval(rotateSticker,22000);
+}
+function stopSticker(){clearInterval(stickerIv);stickerIv=null;}
+
+async function rotateSticker(){
+  if(!tmr.running||tmr.isBrk)return;
+  const el=document.getElementById("sticker");
+  el.classList.add("fade");
+  const opts=[
+    `Give a quick sharp motivation for studying ${curSub}`,
+    `Guilt-trip the student about not writing enough notes for ${curSub}`,
+    `Compare student to a topper while they study ${curSub}`,
+    `Give a desi mom study tip specific to ${curSub}`,
+    `Ask if they've eaten/had water but pivot immediately back to studying ${curSub}`,
+    `Make a sarcastic but loving comment about how little time they have before exams`,
+    `Express suspicion that student is not really concentrating on ${curSub}`,
+  ];
+  const s=opts[Math.floor(Math.random()*opts.length)];
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:90,system:MOM_SYSTEM,messages:[{role:"user",content:s}]})});
+    const d=await r.json();
+    setTimeout(()=>{el.textContent=d.content?.[0]?.text||TICKERS[Math.floor(Math.random()*TICKERS.length)];el.classList.remove("fade");},440);
+  }catch{
+    setTimeout(()=>{el.textContent=TICKERS[Math.floor(Math.random()*TICKERS.length)];el.classList.remove("fade");},440);
+  }
+}
+
+// ════════ TIMER ════════
+function startSess(){
+  const sub=document.getElementById("subIn").value.trim();
+  if(!sub){showToast("Mom: Subject batao pehle! What am I supposed to do with nothing?");document.getElementById("subIn").focus();return;}
+  const dur=parseInt(document.getElementById("durIn").value)||25;
+  const brk=parseInt(document.getElementById("brkIn").value)||5;
+  curSub=sub;curTop=document.getElementById("topIn").value.trim();
+  tmr.total=dur*60;tmr.left=tmr.total;tmr.brkTotal=brk*60;
+  tmr.isBrk=false;tmr.paused=false;tmr.running=true;tmr.pomo=0;
+  document.getElementById("setupCard").classList.add("hidden");
+  document.getElementById("timerCard").classList.remove("hidden");
+  document.getElementById("notesCard").classList.remove("hidden");
+  document.getElementById("tSubj").textContent=sub.toUpperCase()+(curTop?` — ${curTop}`:"");
+  renderDots();updateClk();
+  tmr.iv=setInterval(tick,1000);
+  startInactivity();startSticker();
+  momSay("student just started a study session, open with a classic desi mom line","watch");
+}
+
+function tick(){
+  if(tmr.paused)return;
+  if(tmr.isBrk){tmr.brkLeft--;updateClk();if(tmr.brkLeft<=0)endBreak();return;}
+  tmr.left--;updateClk();
+  const elapsed=tmr.total-tmr.left;
+  document.getElementById("pbarF").style.width=((elapsed/tmr.total)*100)+"%";
+  if(tmr.left<=120&&tmr.left>0)document.getElementById("tClock").classList.add("urgent");
+  if(tmr.left<=0){tmr.pomo++;renderDots();tmr.brkTotal>0?beginBreak():sessDone();}
+}
+function updateClk(){
+  const src=tmr.isBrk?tmr.brkLeft:tmr.left;
+  document.getElementById("tClock").textContent=`${String(Math.floor(src/60)).padStart(2,"0")}:${String(src%60).padStart(2,"0")}`;
+}
+function renderDots(){
+  const w=document.getElementById("pdots");w.innerHTML="";
+  for(let i=0;i<4;i++){const d=document.createElement("div");d.className="pd"+(i<tmr.pomo?" done":"");w.appendChild(d);}
+}
+
+function beginBreak(){
+  tmr.isBrk=true;tmr.brkLeft=tmr.brkTotal;
+  document.getElementById("tClock").classList.remove("urgent");document.getElementById("tClock").classList.add("onbrk");
+  document.getElementById("modeChip").className="mchip mcb";document.getElementById("modeChip").textContent="☕ BREAK";
+  document.getElementById("pbarF").className="pbf pfb";
+  document.getElementById("ovBreak").classList.remove("hidden");
+  updateClk();
+  const biv=setInterval(()=>{
+    if(!tmr.isBrk||tmr.paused){clearInterval(biv);return;}
+    document.getElementById("brkCd").textContent=`${String(Math.floor(tmr.brkLeft/60)).padStart(2,"0")}:${String(tmr.brkLeft%60).padStart(2,"0")}`;
+    if(tmr.brkLeft<=0)clearInterval(biv);
+  },500);
+  momSay("student earned a short break, reluctantly allow it but with strict conditions, desi mom style","brk");
+}
+function endBreak(){
+  tmr.isBrk=false;
+  document.getElementById("ovBreak").classList.add("hidden");
+  tmr.left=tmr.total;
+  document.getElementById("tClock").classList.remove("onbrk","urgent");
+  document.getElementById("modeChip").className="mchip mcs";document.getElementById("modeChip").textContent="📚 STUDYING";
+  document.getElementById("pbarF").className="pbf pfs";document.getElementById("pbarF").style.width="0%";
+  momSay("break is over student must get back to studying immediately, be stern","scold");
+  showToast("Break over! Back to the books. Mom said so.");
+}
+function skipBreak(){tmr.brkLeft=0;endBreak();}
+function togglePause(){
+  tmr.paused=!tmr.paused;
+  document.getElementById("pauseBtn").textContent=tmr.paused?"▶ Resume":"⏸ Pause";
+  showToast(tmr.paused?"Mom: Why are you pausing?! Is this an emergency?!":"Mom: Okay. Back to work. Good.");
+}
+
+async function confirmStudy(){
+  lastAct=Date.now();
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:80,system:MOM_SYSTEM,
+        messages:[{role:"user",content:`Student confirmed they are studying ${curSub}. Give brief skeptical-but-proud acknowledgment.`}]})});
+    const d=await r.json();setMomTxt(d.content?.[0]?.text||pick("proud"),"proud");
+  }catch{setMomTxt(pick("proud"),"proud");}
+}
+
+async function sessDone(){
+  clearInterval(tmr.iv);clearInterval(idleIv);stopSticker();
+  document.removeEventListener("visibilitychange",handleVis);
+  tmr.running=false;
+  const sessMin=Math.round(tmr.total/60);
+  stats.sess++;stats.mins+=sessMin;saveStats();updateStats();
+  updateMyLb();
+  logEvent("session",`${curSub} — ${sessMin} min session`,curTop?`Topic: ${curTop}`:"",{mins:sessMin,subject:curSub,deviations:devs});
+  let emoji="🪔",title="Session Done!";
+  if(devs>2){emoji="😑";title="Done… Barely.";}
+  else if(stats.scold===0&&stats.sess>0){emoji="🏆";title="Mom is Proud! (A Little)";}
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:110,system:MOM_SYSTEM,
+        messages:[{role:"user",content:`Student completed a full ${sessMin}-minute study session on ${curSub}. Give a desi mom completion reaction.`}]})});
+    const d=await r.json();const msg=d.content?.[0]?.text||pick("proud");
+    document.getElementById("ovCM").textContent=`"${msg}"`;setMomTxt(msg,"proud");
+  }catch{document.getElementById("ovCM").textContent=`"${pick("proud")}"`;}
+  document.getElementById("ovCE").textContent=emoji;document.getElementById("ovCT").textContent=title;
+  document.getElementById("ovComplete").classList.remove("hidden");
+}
+
+function endSess(){
+  if(!confirm("Mom: Are you sure? Quitters never top the merit list."))return;
+  clearInterval(tmr.iv);clearInterval(idleIv);stopSticker();
+  document.removeEventListener("visibilitychange",handleVis);
+  tmr.running=false;
+  const done=Math.round((tmr.total-tmr.left)/60);
+  stats.sess++;stats.mins+=done;saveStats();updateStats();updateMyLb();
+  logEvent("session",`${curSub} — ${done} min (ended early)`,``,{mins:done,subject:curSub,early:true});
+  resetSetup();
+  setMomTxt("You stopped early. Fine. But don't expect me to be happy about it.","scold");
+}
+function newSess(){document.getElementById("ovComplete").classList.add("hidden");devs=0;resetSetup();setMomTxt("Another session? Good. This time — zero distractions. I mean zero.","watch");}
+function closeComplete(){document.getElementById("ovComplete").classList.add("hidden");resetSetup();setMomTxt("Okay, rest. But 15 minutes maximum. I will check.","concern");}
+function resetSetup(){
+  document.getElementById("setupCard").classList.remove("hidden");
+  document.getElementById("timerCard").classList.add("hidden");
+  document.getElementById("notesCard").classList.add("hidden");
+  document.getElementById("pbarF").style.width="0%";
+  document.getElementById("tClock").classList.remove("urgent","onbrk");
+  document.getElementById("modeChip").className="mchip mcs";document.getElementById("modeChip").textContent="📚 STUDYING";
+}
+
+// ════════ INACTIVITY + TAB ════════
+function startInactivity(){
+  document.getElementById("notesArea").addEventListener("input",()=>{lastAct=Date.now();});
+  idleIv=setInterval(async()=>{
+    if(!tmr.running||tmr.paused||tmr.isBrk)return;
+    if((Date.now()-lastAct)/1000>90&&!momBusy){
+      momSay("student has been idle not writing notes for too long, scold them for not being focused","scold");
+      lastAct=Date.now();
+    }
+  },14000);
+  document.addEventListener("visibilitychange",handleVis);
+}
+
+async function handleVis(){
+  if(!document.hidden||!tmr.running||tmr.paused||tmr.isBrk)return;
+  devs++;
+  document.getElementById("devBdg").textContent=`Escape attempt #${devs}`;
+  try{
+    const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:100,system:MOM_SYSTEM,
+        messages:[{role:"user",content:`Student left the study page/switched tabs during ${curSub}! This is deviation number ${devs}. React furiously but lovingly.`}]})});
+    const d=await r.json();document.getElementById("ovDevMsg").textContent=`"${d.content?.[0]?.text||pick("scold")}"`;
+  }catch{document.getElementById("ovDevMsg").textContent=`"${pick("scold")}"`;}
+  document.getElementById("ovDev").classList.remove("hidden");
+}
+function returnStudy(){
+  document.getElementById("ovDev").classList.add("hidden");lastAct=Date.now();
+  setMomTxt("Don't do that again. Sit. Open the book. I'm not joking.","scold");
+}
+
+// ════════ STATS ════════
+function updateStats(){
+  document.getElementById("s-sess").textContent=stats.sess;
+  document.getElementById("s-mins").textContent=stats.mins;
+  document.getElementById("s-scold").textContent=stats.scold;
+  document.getElementById("s-tasks").textContent=stats.tasks;
+  let g="—";
+  if(stats.sess>0){const r=stats.scold/(stats.sess||1);g=r===0?"A+":r<1?"A":r<2?"B+":r<3?"B":"C";}
+  document.getElementById("s-grade").textContent=g;
+}
+
+// ════════ TODOS ════════
+function saveTodos(){save("swm_todos",todos);}
+
+function addTodo(){
+  const v=document.getElementById("todoIn").value.trim();
+  if(!v){showToast("Mom: You can't add an empty task! Write something!");return;}
+  const pri=document.getElementById("priIn").value;
+  const t={id:Date.now(),text:v,done:false,priority:pri,notes:"",notesOpen:false,created:Date.now()};
+  todos.unshift(t);
+  document.getElementById("todoIn").value="";
+  saveTodos();renderTodos();updateBadge();
+  logEvent("task-pending",v,"",{priority:pri});
+  momSay("student just added a task to their todo list, give brief comment","watch");
+}
+
+function toggleTodo(id){
+  const t=todos.find(x=>x.id===id);if(!t)return;
+  t.done=!t.done;
+  if(t.done){
+    stats.tasks++;saveStats();updateStats();
+    logEvent("task-done",t.text,t.notes,{priority:t.priority,completedAt:Date.now()});
+    momSay("student completed a task, react with hidden pride","proud");
+  }
+  saveTodos();renderTodos();updateBadge();
+}
+
+function deleteTodo(id){
+  const t=todos.find(x=>x.id===id);
+  if(t)logEvent("task-deleted",t.text,"",{priority:t.priority});
+  todos=todos.filter(x=>x.id!==id);
+  saveTodos();renderTodos();updateBadge();
+}
+
+function toggleNotes(id){
+  const t=todos.find(x=>x.id===id);if(!t)return;
+  t.notesOpen=!t.notesOpen;saveTodos();renderTodos();
+}
+function updateNote(id,val){
+  const t=todos.find(x=>x.id===id);if(!t)return;
+  t.notes=val;saveTodos();
+}
+
+function setFilt(f,btn){todoFilt=f;document.querySelectorAll(".flts .flt").forEach(b=>b.classList.remove("on"));btn.classList.add("on");renderTodos();}
+
+function renderTodos(){
+  const list=document.getElementById("todoList");
+  let fl=todos;
+  if(todoFilt==="pending")fl=todos.filter(t=>!t.done);
+  else if(todoFilt==="done")fl=todos.filter(t=>t.done);
+  else if(todoFilt==="h")fl=todos.filter(t=>t.priority==="h"&&!t.done);
+  const done=todos.filter(t=>t.done).length,pct=todos.length?Math.round((done/todos.length)*100):0;
+  document.getElementById("tpbf").style.width=pct+"%";
+  document.getElementById("tmeta").textContent=`${done}/${todos.length} done`;
+  document.getElementById("tpct").textContent=todos.length?pct+"%":"—";
+  if(!fl.length){
+    const m=todoFilt==="done"?"No completed tasks yet.":"No tasks here!";
+    list.innerHTML=`<div class="empty"><span class="empty-acc">📋</span>${m}<br><em style="font-size:.67rem">"An empty list is either very good or very bad. Which one is it?" — Mom</em></div>`;
+    return;
+  }
+  list.innerHTML=fl.map(t=>`
+    <div class="titem${t.done?" done":""}" id="ti-${t.id}">
+      <div class="thead2">
+        <div class="chk${t.done?" on":""}" onclick="toggleTodo(${t.id})">${t.done?"✓":""}</div>
+        <span class="ttxt">${esc(t.text)}</span>
+        <span class="pri ${t.priority==="h"?"ph2":t.priority==="m"?"pm":"pl"}">${t.priority==="h"?"🔴 High":t.priority==="m"?"🟡 Med":"🟢 Low"}</span>
+        <div class="tacts">
+          <button class="tna${t.notesOpen?" open":""}" onclick="toggleNotes(${t.id})" title="Notes">📝</button>
+          <button class="tdel" onclick="deleteTodo(${t.id})" title="Delete">✕</button>
+        </div>
+      </div>
+      <div class="tnotes${t.notesOpen?" open":""}">
+        <div class="tnlbl">Notes / Details</div>
+        <textarea class="tninp" placeholder="Write sub-tasks, resources, anything useful…" oninput="updateNote(${t.id},this.value)">${esc(t.notes||"")}</textarea>
+      </div>
+    </div>
+  `).join("");
+}
+function updateBadge(){
+  const p=todos.filter(t=>!t.done).length;
+  const b=document.getElementById("todoBadge");
+  p>0?(b.textContent=p,b.classList.remove("hidden")):b.classList.add("hidden");
+}
+
+// ════════ SCHEDULE ════════
+function saveSched(){save("swm_sched",schedules);}
+
+function addSlot(){
+  const start=document.getElementById("sStart").value,end=document.getElementById("sEnd").value;
+  const sub=document.getElementById("sSub").value.trim(),topic=document.getElementById("sTopic").value.trim();
+  const type=document.getElementById("sType").value;
+  if(!start||!end||!sub){showToast("Mom: Time and subject are required. Come on.");return;}
+  if(start>=end){showToast("Mom: End time must be after start time. Basic logic!");return;}
+  if(!schedules[selDay])schedules[selDay]=[];
+  schedules[selDay].push({id:Date.now(),start,end,subject:sub,topic,type});
+  schedules[selDay].sort((a,b)=>a.start.localeCompare(b.start));
+  document.getElementById("sSub").value="";document.getElementById("sTopic").value="";
+  saveSched();renderSched();
+}
+function delSlot(day,id){schedules[day]=(schedules[day]||[]).filter(s=>s.id!==id);saveSched();renderSched();}
+function startSlot(sub,topic){go("timer");document.getElementById("subIn").value=sub;document.getElementById("topIn").value=topic||"";showToast(`Mom: "${sub}" — timer set. Now begin!`);}
+
+function renderDayBtns(){
+  const w=document.getElementById("dsel");
+  const ti=new Date().getDay()===0?6:new Date().getDay()-1;
+  w.innerHTML=DAYS.map((d,i)=>`<button class="db${d===selDay?" on":""}${i===ti?" today":""}" onclick="selDayFn('${d}',this)">${d.slice(0,3)}</button>`).join("");
+}
+function selDayFn(d,btn){selDay=d;document.querySelectorAll(".db").forEach(b=>b.classList.remove("on"));btn.classList.add("on");renderSched();}
+
+const STAG={study:"stud 📚 Study",rev:"rev 🔄 Revision",test:"test 📝 Test",brk:"brk ☕ Break"};
+function renderSched(){
+  const grid=document.getElementById("sgrid"),slots=schedules[selDay]||[];
+  if(!slots.length){grid.innerHTML=`<div class="empty"><span class="empty-acc">🗓️</span>No schedule for ${selDay}.<br><em style="font-size:.67rem">"No plan = no future." — Mom</em></div>`;return;}
+  const now=new Date(),nowStr=`${String(now.getHours()).padStart(2,"0")}:${String(now.getMinutes()).padStart(2,"0")}`;
+  const ti=now.getDay()===0?6:now.getDay()-1,isToday=selDay===DAYS[ti];
+  grid.innerHTML=slots.map(s=>{
+    const isCur=isToday&&nowStr>=s.start&&nowStr<s.end,isPast=isToday&&nowStr>=s.end;
+    const [tc,...twords]=STAG[s.type]?.split(" ")||["stud","📚","Study"];
+    return `<div class="srow${isCur?" cur":""}${isPast?" past":""}">
+      ${isCur?'<div class="nowind"></div>':""}
+      <div class="stime"><span>${s.start}</span><span class="stend">${s.end}</span></div>
+      <div class="sbody">
+        <div class="ssubj">${esc(s.subject)}</div>
+        ${s.topic?`<div class="stopic">${esc(s.topic)}</div>`:""}
+        <div class="stags"><span class="stag ${tc}">${twords.join(" ")}</span></div>
+      </div>
+      ${s.type!=="brk"?`<button class="sstart" onclick="startSlot('${esc(s.subject)}','${esc(s.topic||"")}')">▶ Start</button>`:""}
+      <button class="sdel" onclick="delSlot('${selDay}',${s.id})">✕</button>
+    </div>`;
+  }).join("");
+}
+
+// ════════ HISTORY ════════
+function setHistFilt(f,btn){histFilt=f;document.querySelectorAll("#panel-history .flt").forEach(b=>b.classList.remove("on"));btn.classList.add("on");renderHistory();}
+
+function calcStreak(){
+  const sessionDays=new Set(history.filter(h=>h.type==="session").map(h=>{const d=new Date(h.ts);return`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;}));
+  let streak=0;const d=new Date();
+  while(true){const k=`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;if(sessionDays.has(k)){streak++;d.setDate(d.getDate()-1);}else break;}
+  return streak;
+}
+
+function renderHistory(){
+  // Update summary
+  const sessions=history.filter(h=>h.type==="session");
+  const totalMins=sessions.reduce((a,h)=>a+(h.meta?.mins||0),0);
+  const doneTasks=history.filter(h=>h.type==="task-done").length;
+  document.getElementById("h-sessions").textContent=sessions.length;
+  document.getElementById("h-mins").textContent=totalMins;
+  document.getElementById("h-done").textContent=doneTasks;
+  document.getElementById("h-streak").textContent=calcStreak();
+
+  const list=document.getElementById("histList");
+  let items=history;
+  if(histFilt==="session")items=history.filter(h=>h.type==="session");
+  else if(histFilt==="task")items=history.filter(h=>h.type.startsWith("task"));
+
+  if(!items.length){
+    list.innerHTML=`<div class="empty"><span class="empty-acc">📖</span>No history here.<br><em style="font-size:.67rem">"You haven't done anything yet. That's the problem." — Mom</em></div>`;
+    return;
+  }
+
+  // Group by day
+  const groups={};
+  items.forEach(h=>{const dk=fmtDate(h.ts);if(!groups[dk])groups[dk]=[];groups[dk].push(h);});
+
+  const iconMap={session:"⏱️","task-done":"✅","task-pending":"📋","task-deleted":"🗑️"};
+  const tagMap={
+    session:"ht-session 📚 Session",
+    "task-done":"ht-done ✅ Done",
+    "task-pending":"ht-pending 📋 Added",
+    "task-deleted":"ht-del 🗑️ Deleted"
+  };
+
+  list.innerHTML=Object.entries(groups).map(([day,entries])=>`
+    <div class="hday">
+      <div class="hday-hd">${day}</div>
+      ${entries.map(h=>{
+        const [tc,...twords]=(tagMap[h.type]||"ht-pending 📋 Event").split(" ");
+        return `<div class="hcard ${h.type}">
+          <div class="hicon">${iconMap[h.type]||"📌"}</div>
+          <div class="hinfo">
+            <div class="htitle${h.type==="task-deleted"?" struck":""}">${esc(h.title)}</div>
+            ${h.note?`<div class="hmeta">${esc(h.note)}</div>`:""}
+            <div class="hmeta">
+              <span class="htag ${tc}">${twords.join(" ")}</span>
+              ${h.type==="session"&&h.meta?.mins?`<span>${h.meta.mins} min</span>`:""}
+              ${h.meta?.priority?`<span>${h.meta.priority==="h"?"🔴 High":h.meta.priority==="m"?"🟡 Med":"🟢 Low"}</span>`:""}
+              ${h.meta?.deviations>0?`<span>⚠️ ${h.meta.deviations} escape(s)</span>`:""}
+              ${h.meta?.early?`<span>⚠️ Ended early</span>`:""}
+            </div>
+          </div>
+          <div class="htime">${fmtTime(h.ts)}</div>
+        </div>`;
+      }).join("")}
+    </div>
+  `).join("");
+}
+
+function clearHistory(){
+  if(!confirm("Mom: Are you sure? Clearing history means admitting there's something to hide."))return;
+  history=[];save("swm_history",[]);renderHistory();showToast("History cleared. Starting fresh.");
+}
+
+// ════════ LEADERBOARD ════════
+function saveLb(){save("swm_lb",lb);}
+function addLb(){
+  const name=document.getElementById("lbName").value.trim(),mins=parseInt(document.getElementById("lbMins").value)||0;
+  if(!name){showToast("Mom: Give them a name!");return;}
+  const ex=lb.find(e=>e.name.toLowerCase()===name.toLowerCase());
+  if(ex)ex.mins=mins;else lb.push({id:Date.now(),name,mins,isYou:false});
+  document.getElementById("lbName").value="";document.getElementById("lbMins").value="";
+  saveLb();renderLb();
+}
+function updateMyLb(){
+  const me=lb.find(e=>e.isYou);
+  if(me)me.mins=stats.mins;else lb.push({id:Date.now(),name:"Me",mins:stats.mins,isYou:true});
+  saveLb();
+}
+async function renderLb(){
+  const list=document.getElementById("lbList");
+  if(!lb.length){list.innerHTML=`<div class="empty"><span class="empty-acc">🏆</span>No one added yet.<br><em style="font-size:.67rem">"Sharma ji's son already studied 6 hours." — Mom</em></div>`;return;}
+  const sorted=[...lb].sort((a,b)=>b.mins-a.mins);
+  const max=sorted[0].mins||1,medals=["🥇","🥈","🥉"];
+  let topCmt="";
+  const me=sorted.find(e=>e.isYou),top=sorted[0];
+  if(me&&top&&!top.isYou){
+    try{
+      const r=await fetch(API,{method:"POST",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({model:"claude-sonnet-4-20250514",max_tokens:70,system:MOM_SYSTEM,
+          messages:[{role:"user",content:`${top.name} studied ${top.mins} minutes. Your child studied ${me.mins} minutes. Compare in 1 sharp desi mom sentence.`}]})});
+      const d=await r.json();topCmt=d.content?.[0]?.text||"";
+    }catch{}
+  }
+  list.innerHTML=sorted.map((e,i)=>`
+    <div class="lbe ${i===0?"r1":i===1?"r2":i===2?"r3":""}">
+      <div class="lbpos">${i+1}</div>
+      <div class="lbmed">${medals[i]||"·"}</div>
+      <div class="lbi">
+        <div class="lbname${e.isYou?" you":""}">${esc(e.name)}</div>
+        <div class="lbsub">${e.mins} min studied today</div>
+        ${i===0&&topCmt&&!e.isYou?`<div class="lbcmt">"${esc(topCmt)}"</div>`:""}
+      </div>
+      <div class="lbright"><div class="lbv">${e.mins}</div><div class="lbl2">min</div></div>
+      <button class="lbdel" onclick="editLb(${e.id})" title="Edit">✎</button>
+      <div class="barrow"><div class="barfill" style="width:${Math.round((e.mins/max)*100)}%"></div></div>
+    </div>
+  `).join("");
+}
+function editLb(id){
+  const e=lb.find(x=>x.id===id);if(!e)return;
+  const v=prompt(`Update minutes for ${e.name}:`,e.mins);
+  if(v===null)return;e.mins=parseInt(v)||0;saveLb();renderLb();
+}
+
+// ════════ NAV ════════
+function go(name){
+  document.querySelectorAll(".panel").forEach(p=>p.classList.remove("on"));
+  document.querySelectorAll(".nb").forEach(b=>b.classList.remove("on"));
+  document.getElementById("panel-"+name).classList.add("on");
+  document.getElementById("tab-"+name).classList.add("on");
+  if(name==="lb")renderLb();
+  if(name==="schedule"){renderDayBtns();renderSched();}
+  if(name==="history")renderHistory();
+}
+
+// ════════ TOAST ════════
+function showToast(msg){
+  document.querySelectorAll(".toast").forEach(t=>t.remove());
+  const t=document.createElement("div");t.className="toast";t.textContent=msg;
+  document.body.appendChild(t);setTimeout(()=>t.remove(),3200);
+}
+
+// ════════ UTIL ════════
+function esc(s){return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
+
+// ════════ INIT ════════
+renderTodos();updateBadge();updateStats();renderLb();renderDayBtns();renderSched();renderHistory();
+startTicker();
+</script>
+</body>
+</html>
